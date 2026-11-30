@@ -109,7 +109,7 @@ func (h *Handler) ServeHTTP(ctx context.Context, w fsthttp.ResponseWriter, r *fs
 	case "/privacy", "/privacy.html":
 		h.asset(w, r, "privacy.html")
 		return
-	case "/style.css", "/app.js", "/favicon.svg", "/robots.txt":
+	case "/style.css", "/app.js", "/favicon.svg", "/icon.png", "/robots.txt":
 		h.asset(w, r, strings.TrimPrefix(path, "/"))
 		return
 	case "/llms.txt":

@@ -73,6 +73,10 @@ if [ -n "$ENV_EXPECT" ]; then
   fi
 fi
 
+# Icon for MCP clients and directories
+ic=$(req -o /dev/null -w '%{http_code} %{content_type}' "$BASE/icon.png")
+[ "$ic" = "200 image/png" ] && ok "GET /icon.png 200 image/png" || ng "GET /icon.png returned '$ic'"
+
 # 3. Redirect of the pre-seeded smoke link
 loc=$(req -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/SmokeT1")
 [ "$loc" = "302 $SMOKE_TARGET" ] && ok "GET /SmokeT1 -> 302 $SMOKE_TARGET" || ng "GET /SmokeT1 returned '$loc' (seed missing? see scripts/fastly-setup.sh)"
