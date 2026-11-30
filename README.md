@@ -800,7 +800,7 @@ SSRF について：このサービスは登録されたURLに**自分からア�
 │   ├── shortener/        # コード生成と登録フロー
 │   ├── storage/          # KV Store（条件付き書き込み、URL → コードの索引、キャッシュ）
 │   └── validation/       # URL 検証と正規化
-├── web/                  # index.html / style.css / app.js / robots.txt / favicon.svg（Wasm に埋め込み）
+├── web/                  # index.html / style.css / app.js / robots.txt / favicon.svg / icon.png（Wasm に埋め込み）
 ├── test/
 │   ├── data/local_kv.json        # ローカル KV 用データ
 │   └── integration/              # Viceroy 上の統合テスト

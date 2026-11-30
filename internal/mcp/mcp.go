@@ -60,6 +60,8 @@ type ClientInfo struct {
 // Server is a stateless MCP server.
 type Server struct {
 	Name, Title, Version, Instructions string
+	// WebsiteURL and IconURL, if set, are advertised in serverInfo.
+	WebsiteURL, IconURL string
 	// AllowedOrigin validates a browser Origin header (DNS-rebinding
 	// protection). Requests without Origin (server-side clients) pass.
 	AllowedOrigin func(origin string) bool
@@ -225,7 +227,14 @@ func (s *Server) Handle(ctx context.Context, req Request) Response {
 }
 
 func (s *Server) serverInfo() map[string]any {
-	return map[string]any{"name": s.Name, "title": s.Title, "version": s.Version}
+	info := map[string]any{"name": s.Name, "title": s.Title, "version": s.Version}
+	if s.WebsiteURL != "" {
+		info["websiteUrl"] = s.WebsiteURL
+	}
+	if s.IconURL != "" {
+		info["icons"] = []map[string]any{{"src": s.IconURL, "mimeType": "image/png", "sizes": []string{"512x512"}}}
+	}
+	return info
 }
 
 func (s *Server) tool() map[string]any {

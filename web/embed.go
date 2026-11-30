@@ -7,7 +7,7 @@ import (
 	"github.com/ykyuki/yk.gy/internal/handler"
 )
 
-//go:embed index.html privacy.html style.css app.js favicon.svg robots.txt
+//go:embed index.html privacy.html style.css app.js favicon.svg icon.png robots.txt
 var files embed.FS
 
 var contentTypes = map[string]string{
@@ -16,6 +16,7 @@ var contentTypes = map[string]string{
 	"style.css":    "text/css; charset=utf-8",
 	"app.js":       "text/javascript; charset=utf-8",
 	"favicon.svg":  "image/svg+xml",
+	"icon.png":     "image/png",
 	"robots.txt":   "text/plain; charset=utf-8",
 }
 

@@ -83,9 +83,11 @@ func (h *Handler) mcp(ctx context.Context, w fsthttp.ResponseWriter, r *fsthttp.
 		body = b
 	}
 	srv := &mcp.Server{
-		Name:    "yk.gy",
-		Title:   "yk.gy URL shortener",
-		Version: shortCommit(h.Commit),
+		Name:       "yk.gy",
+		Title:      "yk.gy URL shortener",
+		Version:    shortCommit(h.Commit),
+		WebsiteURL: h.baseURL(r),
+		IconURL:    h.baseURL(r) + "/icon.png",
 		Instructions: "Use the shorten_url tool when the user asks to shorten a URL (e.g. \"shorten this with yk.gy\"). " +
 			"Return the short_url to the user. The same URL always returns the same short URL. " +
 			"Only http/https URLs are accepted; URLs flagged by Google Safe Browsing, private/localhost addresses and other URL shorteners are refused.",
