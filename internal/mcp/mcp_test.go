@@ -12,6 +12,7 @@ func newServer() (*Server, *[]string) {
 	var calls []string
 	s := &Server{
 		Name: "yk.gy", Title: "t", Version: "test", Instructions: "use shorten_url",
+		WebsiteURL: "https://yk.gy", IconURL: "https://yk.gy/icon.png",
 		AllowedOrigin: func(o string) bool { return o == "https://yk.gy" },
 		Shorten: func(_ context.Context, u string, c ClientInfo) ShortenResult {
 			calls = append(calls, u+"|"+c.Name)
@@ -164,5 +165,18 @@ func TestClientInfoIsPassedThrough(t *testing.T) {
 	post(s, `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"shorten_url","arguments":{"url":"https://example.com/b"},`+meta+`}}`, map[string]string{"MCP-Protocol-Version": "2026-07-28"})
 	if (*calls)[len(*calls)-1] != "https://example.com/b|claude-ai" {
 		t.Fatalf("client from _meta (control chars stripped): %v", *calls)
+	}
+}
+
+func TestServerInfoAdvertisesWebsiteAndIcon(t *testing.T) {
+	s, _ := newServer()
+	_, m := post(s, `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"c","version":"1"}}}`, nil)
+	info := m["result"].(map[string]any)["serverInfo"].(map[string]any)
+	if info["websiteUrl"] != "https://yk.gy" {
+		t.Fatalf("websiteUrl: %v", info)
+	}
+	icons, _ := info["icons"].([]any)
+	if len(icons) != 1 || icons[0].(map[string]any)["src"] != "https://yk.gy/icon.png" || icons[0].(map[string]any)["mimeType"] != "image/png" {
+		t.Fatalf("icons: %v", info["icons"])
 	}
 }
